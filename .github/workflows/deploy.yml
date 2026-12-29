@@ -4,24 +4,31 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# let a running deployment finish instead of cancelling it halfway
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    # required to read the PUBLIC_* variables stored in this environment
     environment:
       name: github-pages
     steps:
       - name: Checkout your repository using git
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
+      - name: Read Node.js version from .nvmrc
+        id: nvmrc
+        run: echo "version=$(cat .nvmrc)" >> "$GITHUB_OUTPUT"
       - name: Install, build, and upload your site
-        uses: withastro/action@v4
+        uses: withastro/action@v6
         with:
-          node-version: "24"
+          node-version: ${{ steps.nvmrc.outputs.version }}
         env:
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
           PUBLIC_GTAG_ID: ${{ vars.PUBLIC_GTAG_ID }}
@@ -30,6 +37,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
