@@ -13,7 +13,7 @@ npm run dev
 
 ## 基礎設施
 
-- Node.js: v24
+- Node.js: v26
 - Package Manager: `npm`
 
 ## 資源出處
