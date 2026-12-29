@@ -26,39 +26,35 @@ const giscusCategoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID;
   <article class="space-y-8">
     <header class="flex flex-col gap-3">
       <h1>{entry.data.title}</h1>
-      <time datetime={entry.data.date.toISOString()}
-        >{dateFormatter(entry.data.date)}</time
-      >
+      <time datetime={entry.data.date.toISOString()}>
+        {dateFormatter(entry.data.date)}
+      </time>
       <ul class="flex items-center gap-2">
-        {
-          getFlatTags(entry.data.tag).map((tag) => (
-            <li>
-              <Tag tag={tag}>{tag}</Tag>
-            </li>
-          ))
-        }
+        {getFlatTags(entry.data.tag).map((tag) => (
+          <li>
+            <Tag tag={tag}>{tag}</Tag>
+          </li>
+        ))}
       </ul>
       <nav aria-label="Table of contents">
         <ul class="list-none space-y-1">
-          {
-            headings.map((head) => (
-              <li
-                class:list={[
-                  "block",
-                  head.depth === 3 && "ml-4",
-                  head.depth === 4 && "ml-8",
-                  head.depth === 5 && "ml-12",
-                ]}
+          {headings.map((head) => (
+            <li
+              class:list={[
+                "block",
+                head.depth === 3 && "ml-4",
+                head.depth === 4 && "ml-8",
+                head.depth === 5 && "ml-12",
+              ]}
+            >
+              <a
+                href={`#${head.slug}`}
+                class="text-teal-800 dark:text-teal-300"
               >
-                <a
-                  href={`#${head.slug}`}
-                  class="text-teal-800 dark:text-teal-300"
-                >
-                  {head.text}
-                </a>
-              </li>
-            ))
-          }
+                {head.text}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     </header>
@@ -92,5 +88,6 @@ const giscusCategoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID;
     data-lang="zh-TW"
     data-loading="lazy"
     crossorigin="anonymous"
-    async></script>
+    async
+  ></script>
 </Html>

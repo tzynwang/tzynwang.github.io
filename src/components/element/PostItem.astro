@@ -16,10 +16,13 @@ const { post } = Astro.props;
   <a
     href={`/${post.id}`}
     class:list={[GA4_READ_POST, "text-xl text-teal-800 dark:text-teal-300"]}
-    >{post.data.title}</a
   >
+    {post.data.title}
+  </a>
   <time>{dateFormatter(post.data.date)}</time>
   <div class="flex flex-wrap items-center gap-2">
-    {getFlatTags(post.data.tag).map((tag) => <Tag tag={tag}>{tag}</Tag>)}
+    {getFlatTags(post.data.tag).map((tag) => (
+      <Tag tag={tag}>{tag}</Tag>
+    ))}
   </div>
 </li>

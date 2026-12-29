@@ -8,6 +8,8 @@ const firstTenPosts = ALL_SORTED_POSTS.slice(0, 10);
 
 <Html>
   <div class="space-y-8">
-    {firstTenPosts.map((post) => <FeaturedPostLayout post={post} />)}
+    {firstTenPosts.map((post) => (
+      <FeaturedPostLayout post={post} />
+    ))}
   </div>
 </Html>
