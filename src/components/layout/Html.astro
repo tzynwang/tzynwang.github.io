@@ -81,7 +81,8 @@ const gTagId = import.meta.env.PUBLIC_GTAG_ID;
     <script
       async
       define:vars={{ gTagId }}
-      src=`https://www.googletagmanager.com/gtag/js?id=${gTagId}`></script>
+      src=`https://www.googletagmanager.com/gtag/js?id=${gTagId}`
+    ></script>
     <script is:inline define:vars={{ ga4Id }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -100,7 +101,8 @@ const gTagId = import.meta.env.PUBLIC_GTAG_ID;
       src=`https://www.googletagmanager.com/ns.html?id=${gTagId}`
       height="0"
       width="0"
-      style="display:none;visibility:hidden"></iframe>
+      style="display:none;visibility:hidden"
+    ></iframe>
     <!-- End Google Tag Manager (noscript) -->
   </body>
 </html>

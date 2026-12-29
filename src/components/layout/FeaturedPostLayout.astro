@@ -19,13 +19,14 @@ const { post } = Astro.props;
     class="block aspect-video w-full object-cover"
   />
   <h2 class="relative text-teal-800 dark:text-teal-300">
-    {post.data.title}<a
-      href={post.id}
-      class:list={[GA4_READ_POST, "absolute inset-0"]}></a>
+    {post.data.title}
+    <a href={post.id} class:list={[GA4_READ_POST, "absolute inset-0"]}></a>
   </h2>
   <time class="block">{dateFormatter(post.data.date)}</time>
   <nav class="flex items-center gap-2">
-    {getFlatTags(post.data.tag).map((tag) => <Tag tag={tag}>{tag}</Tag>)}
+    {getFlatTags(post.data.tag).map((tag) => (
+      <Tag tag={tag}>{tag}</Tag>
+    ))}
   </nav>
   <p set:html={post.data.summary} />
 </section>
